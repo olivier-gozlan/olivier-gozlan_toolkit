@@ -9,11 +9,23 @@ repos:
       - id: trailing-whitespace     # Supprime les espaces inutiles à la fin des lignes
       - id: check-added-large-files # Avertit si de gros fichiers sont ajoutés
 
-  - repo: local
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+  # Ruff version.
+    rev: v0.12.9
     hooks:
-      - id: ruff-check
-        name: Ruff check
-        entry: ruff check src/olivier_gozlan_toolkit
-        language: system
-        files: \.py$
-        exclude: __pycache__/
+    # Apply Ruff linting fixes.
+    - id: ruff
+      name: ruff fix # We can add arbitrary names to our hooks
+      args: [--fix]
+      types_or: [python, pyi] # Only scan .py files (and not jupyter notebooks)
+
+    # Run the formatter.
+    - id: ruff-format
+      name: ruff format
+      types_or: [python, pyi] # Only format .py files (and not jupyter notebooks)
+
+    # Run the linter one last time to check for remaining issues.
+    - id: ruff
+      name: ruff check
+      args: [--output-format, concise] # Makes the ruff check output more legible.
+      types_or: [python, pyi] # Only scan .py files (and not jupyter notebooks)

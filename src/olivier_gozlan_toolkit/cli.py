@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
     "--name",
     help="The person to greet.",
 )
-def hello(name:str="world")->None:
+def hello(name:str)->None:
     """Say hello to NAME."""
     click.echo(f"Hello {name}!")
     logger.log(logging.INFO,"✅ Hello executed.")

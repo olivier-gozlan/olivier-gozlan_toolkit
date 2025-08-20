@@ -20,6 +20,9 @@ packages = [{include = "olivier_gozlan_toolkit", from = "src"}]
 [tool.poetry.group.dev.dependencies]
 ruff = "^0.12.9"
 pre-commit = "^4.3.0"
+nbstripout = "^0.8.1"
+codespell = "^2.4.1"
+safety = "^3.6.0"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
@@ -46,7 +49,7 @@ ignore = [ # Rules to ignore. In this example these are all docstring (D) relate
     "N806" # Variable in function should be lowercase (Will be an issue for the same reason as N803).
 ]
 select = [ # Sets of rules to check for
-    "I",    # isort    
+    "I",    # isort
     "S",    # bandit
     "E",    # pycodestyle
     "W",    # pycodestyle
@@ -59,4 +62,3 @@ select = [ # Sets of rules to check for
 
 [tool.ruff.lint.pydocstyle]
 convention = "google" # The type of docstring style to follow. Will be elaborated on in the module about docstrings.
-

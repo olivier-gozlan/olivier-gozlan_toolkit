@@ -1,0 +1,19 @@
+# .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml              # Vérifie que les fichiers YAML sont valides
+      - id: check-toml              # Vérifie que les fichiers TOML sont valides
+      - id: end-of-file-fixer       # Ajoute une ligne vide à la fin des fichiers si nécessaire
+      - id: trailing-whitespace     # Supprime les espaces inutiles à la fin des lignes
+      - id: check-added-large-files # Avertit si de gros fichiers sont ajoutés
+
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: Ruff check
+        entry: ruff check src/olivier_gozlan_toolkit
+        language: system
+        files: \.py$
+        exclude: __pycache__/

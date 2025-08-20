@@ -39,7 +39,9 @@ exclude = [ # Scripts or folders to exclude from linting/formatting
     "guidelines", # ignore all markdown files in folder
     "notebooks" ,# ignore specific file
     "tests" ,
-    "validation_test"
+    "validation_test",
+    "docs",
+    "site"
 ]
 
 [tool.ruff.lint]

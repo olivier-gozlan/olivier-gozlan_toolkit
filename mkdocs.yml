@@ -1,0 +1,14 @@
+site_name: My Docs
+
+theme:
+  name: material
+
+plugins:
+  - search
+  - mkdocstrings:
+      default_handler: python
+
+nav:
+  - Accueil: index.md
+  - Référence:
+      - CLI: reference/cli.md

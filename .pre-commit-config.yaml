@@ -8,6 +8,7 @@ repos:
       - id: end-of-file-fixer       # Ajoute une ligne vide à la fin des fichiers si nécessaire
       - id: trailing-whitespace     # Supprime les espaces inutiles à la fin des lignes
       - id: check-added-large-files # Avertit si de gros fichiers sont ajoutés
+        exclude: ^(docs/|site/)
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
   # Ruff version.
